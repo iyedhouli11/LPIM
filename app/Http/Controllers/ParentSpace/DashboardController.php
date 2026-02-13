@@ -64,8 +64,8 @@ class DashboardController extends Controller
             ->get();
 
         // Événements à venir
-        $upcomingEvents = Evenement::where('date', '>=', now())
-            ->orderBy('date', 'asc')
+        $upcomingEvents = Evenement::where('date_debut', '>=', now())
+            ->orderBy('date_debut', 'asc')
             ->limit(5)
             ->get();
 

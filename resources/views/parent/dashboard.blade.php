@@ -151,13 +151,13 @@
                                     <div class="d-flex align-items-start">
                                         <div class="me-3">
                                             <div class="bg-primary bg-opacity-10 text-primary rounded p-2" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
-                                                <div style="font-size: 1rem; font-weight: 700; line-height: 1;">{{ \Carbon\Carbon::parse($event->date)->format('d') }}</div>
-                                                <small style="font-size: 0.7rem;">{{ \Carbon\Carbon::parse($event->date)->format('M') }}</small>
+                                                <div style="font-size: 1rem; font-weight: 700; line-height: 1;">{{ \Carbon\Carbon::parse($event->date_debut)->format('d') }}</div>
+                                                <small style="font-size: 0.7rem;">{{ \Carbon\Carbon::parse($event->date_debut)->format('M') }}</small>
                                             </div>
                                         </div>
                                         <div class="flex-grow-1">
                                             <h6 class="mb-1" style="font-size: 0.9rem;">{{ $event->titre }}</h6>
-                                            <small class="text-muted">{{ \Carbon\Carbon::parse($event->date)->format('d/m/Y') }}</small>
+                                            <small class="text-muted">{{ \Carbon\Carbon::parse($event->date_debut)->format('d/m/Y') }}</small>
                                             @if($event->type)
                                                 <div class="mt-1">
                                                     @if($event->type == 'reunion')
