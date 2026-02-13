@@ -158,4 +158,13 @@ Route::middleware(['auth'])->prefix('eleve')->name('eleve.')->group(function () 
     Route::get('/actualites', [\App\Http\Controllers\Eleve\ActualiteController::class, 'index'])->name('actualites');
 });
 
+// Parent Routes
+Route::middleware(['auth'])->prefix('parent')->name('parent.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\ParentSpace\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/notes/{eleveId?}', [\App\Http\Controllers\ParentSpace\DashboardController::class, 'notes'])->name('notes');
+    Route::get('/absences/{eleveId?}', [\App\Http\Controllers\ParentSpace\DashboardController::class, 'absences'])->name('absences');
+    Route::get('/evenements', [\App\Http\Controllers\ParentSpace\DashboardController::class, 'evenements'])->name('evenements');
+    Route::get('/eleve/{id}', [\App\Http\Controllers\ParentSpace\EleveController::class, 'show'])->name('eleve.show');
+});
+
 require __DIR__.'/auth.php';
