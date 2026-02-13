@@ -100,6 +100,53 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::delete('absences/{absence}', [AbsenceController::class, 'destroy'])->name('absences.destroy');
 });
 
+// Professeur Routes
+Route::middleware(['auth'])->prefix('professeur')->name('professeur.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\Professeur\DashboardController::class, 'index'])->name('dashboard');
+    
+    // Notes
+    Route::get('/notes', [\App\Http\Controllers\Professeur\NoteController::class, 'index'])->name('notes.index');
+    Route::get('/notes/create', [\App\Http\Controllers\Professeur\NoteController::class, 'create'])->name('notes.create');
+    Route::post('/notes', [\App\Http\Controllers\Professeur\NoteController::class, 'store'])->name('notes.store');
+    Route::get('/notes/{id}/edit', [\App\Http\Controllers\Professeur\NoteController::class, 'edit'])->name('notes.edit');
+    Route::put('/notes/{id}', [\App\Http\Controllers\Professeur\NoteController::class, 'update'])->name('notes.update');
+    Route::delete('/notes/{id}', [\App\Http\Controllers\Professeur\NoteController::class, 'destroy'])->name('notes.destroy');
+    Route::get('/api/students-by-classe/{classeId}', [\App\Http\Controllers\Professeur\NoteController::class, 'getStudentsByClasse'])->name('api.students');
+    
+    // Absences
+    Route::get('/absences', [\App\Http\Controllers\Professeur\AbsenceController::class, 'index'])->name('absences.index');
+    Route::get('/absences/create', [\App\Http\Controllers\Professeur\AbsenceController::class, 'create'])->name('absences.create');
+    Route::post('/absences', [\App\Http\Controllers\Professeur\AbsenceController::class, 'store'])->name('absences.store');
+    Route::get('/absences/{id}/edit', [\App\Http\Controllers\Professeur\AbsenceController::class, 'edit'])->name('absences.edit');
+    Route::put('/absences/{id}', [\App\Http\Controllers\Professeur\AbsenceController::class, 'update'])->name('absences.update');
+    Route::delete('/absences/{id}', [\App\Http\Controllers\Professeur\AbsenceController::class, 'destroy'])->name('absences.destroy');
+    
+    // Cours
+    Route::get('/cours', [\App\Http\Controllers\Professeur\CoursController::class, 'index'])->name('cours.index');
+    Route::get('/cours/create', [\App\Http\Controllers\Professeur\CoursController::class, 'create'])->name('cours.create');
+    Route::post('/cours', [\App\Http\Controllers\Professeur\CoursController::class, 'store'])->name('cours.store');
+    Route::get('/cours/{id}/edit', [\App\Http\Controllers\Professeur\CoursController::class, 'edit'])->name('cours.edit');
+    Route::put('/cours/{id}', [\App\Http\Controllers\Professeur\CoursController::class, 'update'])->name('cours.update');
+    Route::delete('/cours/{id}', [\App\Http\Controllers\Professeur\CoursController::class, 'destroy'])->name('cours.destroy');
+    Route::get('/cours/{id}/download', [\App\Http\Controllers\Professeur\CoursController::class, 'download'])->name('cours.download');
+    
+    // Autres
+    Route::get('/classes', function() {
+        $professeur = Auth::user()->professeur;
+        $matieres = $professeur->matieres;
+        $classes = $matieres->pluck('classes')->flatten()->unique('id');
+        return view('professeur.classes', compact('classes'));
+    })->name('classes');
+    
+    Route::get('/etudiants', function() {
+        $professeur = Auth::user()->professeur;
+        $matieres = $professeur->matieres;
+        $classes = $matieres->pluck('classes')->flatten()->unique('id');
+        $eleves = \App\Models\Eleve::whereIn('classe_id', $classes->pluck('id'))->with(['user', 'classe'])->paginate(20);
+        return view('professeur.etudiants', compact('eleves'));
+    })->name('etudiants');
+});
+
 // Élève Routes
 Route::middleware(['auth'])->prefix('eleve')->name('eleve.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Eleve\DashboardController::class, 'index'])->name('dashboard');
