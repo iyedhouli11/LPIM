@@ -1,0 +1,2121 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ============================================
+% GEOMETRY & LAYOUT
+% ============================================
+\geometry{
+    a4paper,
+    margin=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% No page numbering
+\pagestyle{empty}
+
+% ============================================
+% COLORS
+% ============================================
+\definecolor{primaryblue}{RGB}{41, 98, 255}
+\definecolor{darkblue}{RGB}{30, 58, 138}
+\definecolor{lightblue}{RGB}{219, 234, 254}
+\definecolor{textgray}{RGB}{55, 65, 81}
+
+% ============================================
+% SECTION FORMATTING
+% ============================================
+\titleformat{\section}
+{\color{darkblue}\Large\bfseries}
+{\thesection.}
+{0.5em}
+{}
+
+\titleformat{\subsection}
+{\color{primaryblue}\large\bfseries}
+{\thesubsection.}
+{0.5em}
+{}
+
+\titleformat{\subsubsection}
+{\color{textgray}\normalsize\bfseries}
+{\thesubsubsection.}
+{0.5em}
+{}
+
+% ============================================
+% HYPERREF SETUP
+% ============================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=primaryblue,
+    pdfauthor={Iyed Houli},
+    pdftitle={Cahier des Charges - LPIM Platform}
+}
+
+% ============================================
+% CUSTOM COMMANDS
+% ============================================
+\newcommand{\highlight}[1]{\colorbox{lightblue}{\textcolor{darkblue}{\textbf{#1}}}}
+
+% ============================================
+% DOCUMENT START
+% ============================================
+\begin{document}
+
+% ============================================
+% COVER PAGE
+% ============================================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{2cm}
+    
+    % Logo
+    \includegraphics[width=6cm]{logo.png}
+    
+    \vspace{2cm}
+    
+    % Title
+    {\Huge\bfseries\color{darkblue} Cahier des Charges\par}
+    
+    \vspace{0.5cm}
+    
+    {\LARGE\color{primaryblue} Plateforme de Gestion Scolaire\par}
+    
+    \vspace{0.3cm}
+    
+    {\Large\textbf{LPIM}\par}
+    {\large Lycée Privé International de Monastir\par}
+    
+    \vspace{1.5cm}
+    
+    \rule{\textwidth}{0.5pt}
+    
+    \vspace{1cm}
+    
+    {\large\textbf{Solution SaaS Moderne}\par}
+    
+    \vspace{2cm}
+    
+    \begin{tcolorbox}[
+        colback=lightblue,
+        colframe=primaryblue,
+        boxrule=1pt,
+        arc=3mm,
+        width=0.8\textwidth
+    ]
+        \centering
+        \textbf{Réalisé par :} Iyed Houli\\
+        \textbf{Spécialité :} Systèmes d'Information et Sécurité Réseau\\
+        \textbf{Année Universitaire :} 2025-2026
+    \end{tcolorbox}
+    
+    \vfill
+    
+    {\large Février 2026\par}
+    
+\end{titlepage}
+
+\newpage
+
+% ============================================
+% SECTION 1: INTRODUCTION GÉNÉRALE
+% ============================================
+\section{Introduction Générale}
+
+\subsection{Présentation du Projet}
+
+Le projet LPIM (Lycée Privé International de Monastir) est une plateforme web moderne de gestion scolaire conçue pour digitaliser et optimiser l'ensemble des processus administratifs et pédagogiques d'un établissement d'enseignement privé.
+
+Cette solution répond aux besoins croissants de modernisation des établissements scolaires en offrant une plateforme centralisée, sécurisée et accessible pour tous les acteurs de la communauté éducative.
+
+\subsection{Contexte}
+
+Dans un environnement éducatif de plus en plus digitalisé, les établissements scolaires font face à plusieurs défis :
+
+\begin{itemize}[leftmargin=*]
+    \item Gestion manuelle et fragmentée des données scolaires
+    \item Manque de communication fluide entre administration, enseignants et parents
+    \item Absence d'outils de suivi en temps réel des performances académiques
+    \item Difficulté d'accès aux documents et supports pédagogiques
+    \item Processus administratifs longs et sujets aux erreurs
+\end{itemize}
+
+La plateforme LPIM apporte une réponse technologique moderne et adaptée à ces problématiques.
+
+\subsection{Objectifs du Projet}
+
+Les objectifs principaux du projet sont les suivants :
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Digitaliser} l'ensemble des processus de gestion scolaire
+    \item \textbf{Centraliser} les données des élèves, enseignants et parents
+    \item \textbf{Automatiser} la génération de bulletins et rapports
+    \item \textbf{Faciliter} la communication entre tous les acteurs
+    \item \textbf{Améliorer} le suivi pédagogique et la transparence
+    \item \textbf{Sécuriser} l'accès aux données sensibles avec un système de rôles
+    \item \textbf{Optimiser} le temps de travail administratif
+\end{enumerate}
+
+\subsection{Problématique}
+
+Comment concevoir et développer une plateforme web sécurisée, évolutive et intuitive qui permette de gérer efficacement l'ensemble des activités scolaires tout en garantissant un accès personnalisé selon les rôles (Administrateur, Professeur, Élève, Parent) ?
+
+\subsection{Vision du Produit}
+
+LPIM se positionne comme une solution SaaS (Software as a Service) de gestion scolaire complète, accessible via navigateur web, offrant :
+
+\begin{itemize}[leftmargin=*]
+    \item Une interface moderne et responsive
+    \item Un système de notifications automatiques
+    \item Des tableaux de bord personnalisés par rôle
+    \item Une architecture évolutive et maintenable
+    \item Une expérience utilisateur fluide et professionnelle
+\end{itemize}
+
+\subsection{Public Cible}
+
+La plateforme s'adresse à quatre types d'utilisateurs principaux :
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm
+]
+\textbf{1. Administrateur} : Gestion complète de l'établissement, des utilisateurs et des données académiques.
+
+\textbf{2. Professeur} : Gestion des notes, absences, cours et suivi des élèves assignés.
+
+\textbf{3. Élève} : Consultation des notes, absences, cours et événements scolaires.
+
+\textbf{4. Parent} : Suivi des performances et absences de leurs enfants.
+\end{tcolorbox}
+
+\subsection{Périmètre du Projet}
+
+\subsubsection{Inclus dans le périmètre}
+
+\begin{itemize}[leftmargin=*]
+    \item Authentification et gestion des accès par rôle
+    \item CRUD complet pour utilisateurs, classes, matières, notes, absences
+    \item Système de notifications par email
+    \item Génération automatique de bulletins PDF
+    \item Dashboards personnalisés avec statistiques
+    \item Upload et téléchargement de cours (PDF)
+    \item Gestion des événements et actualités
+    \item Interface responsive (desktop, tablette, mobile)
+\end{itemize}
+
+\subsubsection{Exclu du périmètre}
+
+\begin{itemize}[leftmargin=*]
+    \item Gestion financière et comptabilité
+    \item Gestion de la paie du personnel
+    \item Module de messagerie interne
+    \item Application mobile native
+    \item Intégration avec des systèmes externes (ERP, CRM)
+    \item Visioconférence intégrée
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 2: PRÉSENTATION DU PRODUIT
+% ============================================
+\section{Présentation du Produit}
+
+\subsection{Nom du Produit}
+
+\textbf{LPIM} — Lycée Privé International de Monastir
+
+Plateforme de Gestion Scolaire Digitale
+
+\subsection{Description Globale}
+
+LPIM est une application web complète qui digitalise l'ensemble des processus de gestion scolaire d'un établissement d'enseignement. Elle offre des interfaces dédiées pour chaque type d'utilisateur, garantissant une expérience personnalisée et sécurisée.
+
+La plateforme permet de :
+
+\begin{itemize}[leftmargin=*]
+    \item Gérer les utilisateurs (administrateurs, professeurs, élèves, parents)
+    \item Organiser les classes et matières
+    \item Enregistrer et consulter les notes et absences
+    \item Publier et télécharger des cours
+    \item Diffuser des actualités et événements
+    \item Générer des bulletins scolaires automatiquement
+    \item Envoyer des notifications par email
+\end{itemize}
+
+\subsection{Positionnement (SaaS Scolaire Moderne)}
+
+LPIM se positionne comme une \textbf{solution SaaS moderne} dans le domaine de l'éducation, offrant :
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm,
+    title=\textbf{Caractéristiques SaaS}
+]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Accessibilité} : Accessible depuis n'importe quel navigateur web
+    \item \textbf{Multi-tenant} : Architecture permettant plusieurs établissements
+    \item \textbf{Mise à jour automatique} : Sans interruption de service
+    \item \textbf{Sécurité intégrée} : Chiffrement, authentification, contrôle d'accès
+    \item \textbf{Scalabilité} : Capable de gérer des centaines d'utilisateurs
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Valeur Ajoutée}
+
+La plateforme LPIM apporte une valeur significative aux établissements scolaires :
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Gain de temps} : Automatisation des tâches répétitives
+    \item \textbf{Transparence} : Accès en temps réel aux informations académiques
+    \item \textbf{Communication améliorée} : Notifications automatiques vers les parents
+    \item \textbf{Traçabilité} : Historique complet des notes et absences
+    \item \textbf{Réduction des erreurs} : Validation automatique des données
+    \item \textbf{Accessibilité} : Disponible 24/7 depuis n'importe où
+\end{enumerate}
+
+\subsection{Différenciation par Rapport aux Solutions Classiques}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Solutions Classiques} & \textbf{LPIM Platform} \\
+\hline
+Gestion papier ou Excel & Base de données centralisée \\
+\hline
+Interfaces complexes & Design moderne et intuitif \\
+\hline
+Pas de notifications & Emails automatiques \\
+\hline
+Bulletins manuels & Génération PDF automatique \\
+\hline
+Accès limité & Disponible 24/7 \\
+\hline
+Coût de licence élevé & Solution abordable \\
+\hline
+\end{tabularx}
+\end{table}
+
+\newpage
+
+% ============================================
+% SECTION 3: ARCHITECTURE GÉNÉRALE
+% ============================================
+\section{Architecture Générale}
+
+\subsection{Architecture Technique}
+
+La plateforme LPIM repose sur une architecture web moderne et éprouvée :
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=darkblue,
+    boxrule=1pt,
+    arc=3mm,
+    title=\textbf{Stack Technique}
+]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Backend} : Laravel 10 (PHP Framework)
+    \item \textbf{Frontend} : Blade Templates + Bootstrap 5
+    \item \textbf{Base de données} : MySQL 8.0
+    \item \textbf{Authentification} : Laravel Breeze
+    \item \textbf{Notifications} : Laravel Mail + SMTP
+    \item \textbf{PDF} : DomPDF
+    \item \textbf{Charts} : Chart.js
+    \item \textbf{Icons} : Bootstrap Icons
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Justification des Choix Technologiques}
+
+\textbf{Laravel 10} : Framework PHP moderne, sécurisé, avec une large communauté et une documentation complète.
+
+\textbf{Blade} : Moteur de templates puissant permettant la réutilisation de composants et une maintenance facilitée.
+
+\textbf{Bootstrap 5} : Framework CSS responsive garantissant une interface professionnelle sur tous les appareils.
+
+\textbf{MySQL} : Base de données relationnelle robuste, performante et largement adoptée.
+
+\subsection{Architecture Fonctionnelle}
+
+L'architecture fonctionnelle de LPIM suit le pattern MVC (Model-View-Controller) :
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Models} : Représentation des entités métier (User, Classe, Note, Absence, etc.)
+    \item \textbf{Views} : Interfaces utilisateur (Blade templates)
+    \item \textbf{Controllers} : Logique métier et orchestration des flux
+    \item \textbf{Middleware} : Contrôle d'accès par rôle
+    \item \textbf{Services} : Logique métier complexe (génération PDF, notifications)
+    \item \textbf{Policies} : Autorisation granulaire
+\end{itemize}
+
+\subsection{Schéma Simplifié du Système}
+
+\begin{tcolorbox}[
+    colback=white,
+    colframe=primaryblue,
+    boxrule=1pt,
+    arc=2mm
+]
+\centering
+\textbf{Utilisateur (Browser)}
+
+$\downarrow$
+
+\textbf{Routes Web (Laravel)}
+
+$\downarrow$
+
+\textbf{Middleware (Authentification + Rôles)}
+
+$\downarrow$
+
+\textbf{Controllers}
+
+$\downarrow$
+
+\textbf{Models + Eloquent ORM}
+
+$\downarrow$
+
+\textbf{Base de Données MySQL}
+
+$\downarrow$
+
+\textbf{Views (Blade Templates)}
+
+$\downarrow$
+
+\textbf{Response HTML/JSON}
+\end{tcolorbox}
+
+\subsection{Environnement d'Hébergement}
+
+\subsubsection{Environnement de Développement}
+
+\begin{itemize}[leftmargin=*]
+    \item Serveur local (XAMPP ou Laravel Valet)
+    \item PHP 8.2+
+    \item MySQL 8.0
+    \item Composer pour la gestion des dépendances
+    \item NPM pour les assets frontend
+\end{itemize}
+
+\subsubsection{Environnement de Production (Recommandé)}
+
+\begin{itemize}[leftmargin=*]
+    \item Serveur Linux (Ubuntu 22.04 LTS)
+    \item Nginx ou Apache avec PHP-FPM
+    \item MySQL 8.0 ou MariaDB 10.6+
+    \item Certificat SSL (HTTPS)
+    \item Redis pour le cache (optionnel)
+    \item Backup automatique quotidien
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 4: MODULES FONCTIONNELS
+% ============================================
+\section{Modules Fonctionnels}
+
+\subsection{Module 1 : Authentification \& Gestion des Accès}
+
+\subsubsection{Description}
+
+Ce module gère l'authentification des utilisateurs et le contrôle d'accès basé sur les rôles (RBAC - Role-Based Access Control).
+
+\subsubsection{Fonctionnalités}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm,
+    title=\textbf{Login}
+]
+\begin{itemize}[leftmargin=*]
+    \item Formulaire de connexion (email + mot de passe)
+    \item Validation des identifiants
+    \item Redirection automatique selon le rôle
+    \item Option "Se souvenir de moi"
+    \item Protection contre les attaques par force brute
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm,
+    title=\textbf{Register}
+]
+\begin{itemize}[leftmargin=*]
+    \item Formulaire d'inscription (nom, email, mot de passe)
+    \item Validation des données (format email, force du mot de passe)
+    \item Attribution d'un rôle par défaut
+    \item Email de confirmation (optionnel)
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm,
+    title=\textbf{Reset Password}
+]
+\begin{itemize}[leftmargin=*]
+    \item Demande de réinitialisation par email
+    \item Envoi d'un lien sécurisé
+    \item Formulaire de nouveau mot de passe
+    \item Expiration du lien après 60 minutes
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Rôles}
+
+La plateforme définit quatre rôles principaux :
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Admin} : Accès complet à toutes les fonctionnalités
+    \item \textbf{Professeur} : Gestion des notes, absences et cours
+    \item \textbf{Élève} : Consultation des données personnelles
+    \item \textbf{Parent} : Suivi des enfants
+\end{enumerate}
+
+\subsubsection{Middleware \& Policies}
+
+\textbf{Middleware CheckRole} : Vérifie le rôle de l'utilisateur avant d'accéder à une route protégée.
+
+\textbf{Policies} : Définissent les autorisations granulaires (ex: un professeur ne peut modifier que les notes de ses classes).
+
+\subsubsection{Sécurité}
+
+\begin{itemize}[leftmargin=*]
+    \item Hachage des mots de passe avec Bcrypt
+    \item Protection CSRF sur tous les formulaires
+    \item Tokens de session sécurisés
+    \item Validation stricte des entrées utilisateur
+    \item Protection contre les injections SQL (Eloquent ORM)
+\end{itemize}
+
+\newpage
+
+\subsection{Module 2 : Administration (Back Office)}
+
+\subsubsection{Description}
+
+Le module Administration offre un back-office complet permettant à l'administrateur de gérer l'ensemble des données de la plateforme.
+
+\subsubsection{Gestion des Utilisateurs (CRUD)}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Créer} : Ajout de nouveaux utilisateurs (admin, prof, élève, parent)
+    \item \textbf{Lire} : Liste paginée avec recherche et filtres
+    \item \textbf{Modifier} : Édition des informations (nom, email, rôle, statut)
+    \item \textbf{Supprimer} : Suppression avec confirmation
+\end{itemize}
+
+\subsubsection{Gestion des Classes}
+
+\begin{itemize}[leftmargin=*]
+    \item Création de classes (nom, niveau, année scolaire)
+    \item Affectation d'élèves aux classes
+    \item Affectation de matières aux classes
+    \item Statistiques par classe (nombre d'élèves, moyenne)
+\end{itemize}
+
+\subsubsection{Gestion des Matières}
+
+\begin{itemize}[leftmargin=*]
+    \item CRUD complet des matières
+    \item Coefficient par matière
+    \item Affectation de professeurs aux matières
+\end{itemize}
+
+\subsubsection{Gestion des Enseignants}
+
+\begin{itemize}[leftmargin=*]
+    \item Profil enseignant (spécialité, matières)
+    \item Affectation classes/matières
+    \item Consultation des cours publiés
+    \item Statistiques (nombre de notes ajoutées)
+\end{itemize}
+
+\subsubsection{Gestion des Élèves}
+
+\begin{itemize}[leftmargin=*]
+    \item Fiche élève complète
+    \item Affectation à une classe
+    \item Association avec un parent
+    \item Historique des notes et absences
+\end{itemize}
+
+\subsubsection{Gestion des Parents}
+
+\begin{itemize}[leftmargin=*]
+    \item Profil parent
+    \item Liaison avec les enfants (élèves)
+    \item Coordonnées de contact
+\end{itemize}
+
+\subsubsection{Gestion des Notes}
+
+\begin{itemize}[leftmargin=*]
+    \item Visualisation de toutes les notes
+    \item Modification/suppression
+    \item Filtres par classe, matière, période
+    \item Export en PDF ou Excel
+\end{itemize}
+
+\subsubsection{Gestion des Absences}
+
+\begin{itemize}[leftmargin=*]
+    \item Liste des absences
+    \item Statut justifié/non justifié
+    \item Modification/suppression
+    \item Statistiques d'absentéisme
+\end{itemize}
+
+\subsubsection{Gestion des Cours}
+
+\begin{itemize}[leftmargin=*]
+    \item Consultation de tous les cours publiés
+    \item Validation/suppression
+    \item Organisation par matière et classe
+\end{itemize}
+
+\subsubsection{Gestion des Événements}
+
+\begin{itemize}[leftmargin=*]
+    \item Création d'événements (titre, date, description, type)
+    \item Publication pour tous les utilisateurs
+    \item Modification/suppression
+\end{itemize}
+
+\subsubsection{Gestion des Actualités}
+
+\begin{itemize}[leftmargin=*]
+    \item Publication d'actualités
+    \item Notification automatique par email
+    \item Archivage des anciennes actualités
+\end{itemize}
+
+\subsubsection{Dashboard avec Statistiques}
+
+Le dashboard administrateur affiche :
+
+\begin{itemize}[leftmargin=*]
+    \item Nombre total d'élèves
+    \item Nombre total de professeurs
+    \item Nombre total de classes
+    \item Moyenne générale de l'établissement
+    \item Graphique : Moyennes par classe (Chart.js)
+    \item Graphique : Absences par mois
+    \item Liste des 5 dernières activités
+    \item Liste des 5 prochains événements
+\end{itemize}
+
+\newpage
+
+\subsection{Module 3 : Interface Professeur}
+
+\subsubsection{Description}
+
+Interface dédiée aux enseignants pour la gestion pédagogique de leurs classes.
+
+\subsubsection{Dashboard Personnel}
+
+\begin{itemize}[leftmargin=*]
+    \item Nombre de classes assignées
+    \item Nombre total d'élèves
+    \item Nombre de notes ajoutées ce mois
+    \item Nombre d'absences marquées ce mois
+    \item Liste des activités récentes
+\end{itemize}
+
+\subsubsection{Ajouter / Modifier Notes}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm
+]
+\textbf{Formulaire d'ajout de note :}
+\begin{itemize}[leftmargin=*]
+    \item Sélection de la classe
+    \item Sélection de l'élève
+    \item Sélection de la matière
+    \item Saisie de la note (validation entre 0 et 20)
+    \item Type d'évaluation (Devoir, Examen, Contrôle)
+    \item Date
+    \item Notification automatique au parent
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Marquer Absences}
+
+\begin{itemize}[leftmargin=*]
+    \item Sélection de la classe
+    \item Liste des élèves avec checkbox
+    \item Sélection de la date
+    \item Statut justifié/non justifié
+    \item Notification automatique au parent
+\end{itemize}
+
+\subsubsection{Upload Cours}
+
+\begin{itemize}[leftmargin=*]
+    \item Zone de drag \& drop pour fichiers PDF
+    \item Affectation à une matière et classe
+    \item Prévisualisation avant publication
+    \item Stockage sécurisé dans \texttt{storage/app/cours}
+\end{itemize}
+
+\subsubsection{Voir Classes Assignées}
+
+\begin{itemize}[leftmargin=*]
+    \item Liste des classes du professeur
+    \item Liste des élèves par classe
+    \item Consultation des notes et absences
+\end{itemize}
+
+\subsubsection{Générer Bulletin PDF}
+
+\begin{itemize}[leftmargin=*]
+    \item Génération automatique de bulletins par élève
+    \item Affichage des notes par matière
+    \item Calcul de la moyenne générale
+    \item Nombre d'absences
+    \item Téléchargement en PDF
+\end{itemize}
+
+\newpage
+
+\subsection{Module 4 : Interface Élève}
+
+\subsubsection{Description}
+
+Interface permettant aux élèves de consulter leurs données académiques.
+
+\subsubsection{Dashboard Personnalisé}
+
+\begin{itemize}[leftmargin=*]
+    \item Carte : Moyenne générale
+    \item Carte : Nombre d'absences
+    \item Tableau : Dernières notes ajoutées
+    \item Grille : Cours téléchargeables
+    \item Liste : Événements à venir
+\end{itemize}
+
+\subsubsection{Voir Notes}
+
+\begin{itemize}[leftmargin=*]
+    \item Tableau des notes par matière
+    \item Moyenne par matière
+    \item Badge coloré selon la performance (Excellent, Bien, Passable, Insuffisant)
+    \item Tri par date ou matière
+\end{itemize}
+
+\subsubsection{Voir Absences}
+
+\begin{itemize}[leftmargin=*]
+    \item Liste des absences avec date et matière
+    \item Statut justifié/non justifié avec badge
+    \item Nombre total d'absences
+\end{itemize}
+
+\subsubsection{Télécharger Cours}
+
+\begin{itemize}[leftmargin=*]
+    \item Grille de cartes avec icône PDF
+    \item Filtrage par matière
+    \item Bouton de téléchargement
+\end{itemize}
+
+\subsubsection{Voir Actualités}
+
+\begin{itemize}[leftmargin=*]
+    \item Liste des actualités publiées
+    \item Date de publication
+    \item Contenu de l'actualité
+\end{itemize}
+
+\newpage
+
+\subsection{Module 5 : Interface Parent}
+
+\subsubsection{Description}
+
+Interface permettant aux parents de suivre la scolarité de leurs enfants.
+
+\subsubsection{Dashboard Résumé Enfant}
+
+\begin{itemize}[leftmargin=*]
+    \item Carte : Moyenne générale de l'enfant
+    \item Carte : Nombre d'absences de l'enfant
+    \item Tableau : Dernières notes
+    \item Liste : Événements à venir
+\end{itemize}
+
+\subsubsection{Voir Notes Enfant}
+
+\begin{itemize}[leftmargin=*]
+    \item Tableau des notes par matière
+    \item Moyenne par matière
+    \item Évolution des résultats
+\end{itemize}
+
+\subsubsection{Voir Absences Enfant}
+
+\begin{itemize}[leftmargin=*]
+    \item Liste des absences avec date
+    \item Statut justifié/non justifié
+    \item Possibilité de justifier une absence (optionnel)
+\end{itemize}
+
+\subsubsection{Voir Événements}
+
+\begin{itemize}[leftmargin=*]
+    \item Événements à venir
+    \item Événements passés
+    \item Détails (date, heure, description)
+\end{itemize}
+
+\subsubsection{Notifications}
+
+\begin{itemize}[leftmargin=*]
+    \item Réception d'emails automatiques :
+    \begin{itemize}
+        \item Nouvelle note ajoutée
+        \item Absence marquée
+        \item Nouvelle actualité publiée
+    \end{itemize}
+\end{itemize}
+
+\newpage
+
+\subsection{Module 6 : Notifications \& Emails}
+
+\subsubsection{Description}
+
+Système de notifications automatiques par email utilisant Laravel Mail.
+
+\subsubsection{Notification Ajout Note}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm
+]
+\textbf{Déclenchement :} Lorsqu'un professeur ajoute une note.
+
+\textbf{Destinataire :} Parent de l'élève.
+
+\textbf{Contenu :}
+\begin{itemize}[leftmargin=*]
+    \item Nom de l'élève
+    \item Matière
+    \item Note obtenue
+    \item Date
+    \item Lien vers la plateforme
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Notification Absence}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm
+]
+\textbf{Déclenchement :} Lorsqu'un professeur marque une absence.
+
+\textbf{Destinataire :} Parent de l'élève.
+
+\textbf{Contenu :}
+\begin{itemize}[leftmargin=*]
+    \item Nom de l'élève
+    \item Date de l'absence
+    \item Matière
+    \item Statut (justifié ou non)
+    \item Lien vers la plateforme
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Notification Actualité}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=0.5pt,
+    arc=2mm
+]
+\textbf{Déclenchement :} Lorsque l'admin publie une actualité.
+
+\textbf{Destinataires :} Tous les utilisateurs (Admin, Professeurs, Élèves, Parents).
+
+\textbf{Contenu :}
+\begin{itemize}[leftmargin=*]
+    \item Titre de l'actualité
+    \item Résumé
+    \item Date de publication
+    \item Lien vers la plateforme
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Templates Emails}
+
+Tous les emails utilisent des templates Blade professionnels avec :
+
+\begin{itemize}[leftmargin=*]
+    \item Logo LPIM en en-tête
+    \item Design responsive
+    \item Boutons call-to-action
+    \item Footer avec coordonnées de l'établissement
+\end{itemize}
+
+\subsubsection{Historique Notifications}
+
+\begin{itemize}[leftmargin=*]
+    \item Table \texttt{notifications} stockant l'historique
+    \item Consultation par l'admin
+    \item Statut (envoyé, échoué)
+\end{itemize}
+
+\newpage
+
+\subsection{Module 7 : Génération PDF}
+
+\subsubsection{Description}
+
+Module de génération automatique de bulletins scolaires en PDF.
+
+\subsubsection{Bulletin Scolaire}
+
+Le bulletin généré contient :
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{En-tête} : Logo LPIM, nom de l'établissement
+    \item \textbf{Informations élève} : Nom, prénom, classe, année scolaire
+    \item \textbf{Tableau des notes} :
+    \begin{itemize}
+        \item Matière
+        \item Note obtenue
+        \item Coefficient
+        \item Moyenne
+    \end{itemize}
+    \item \textbf{Moyenne générale} : Calculée automatiquement
+    \item \textbf{Nombre d'absences} : Total absences justifiées et non justifiées
+    \item \textbf{Observations} : Zone pour commentaires (optionnel)
+    \item \textbf{Signature} : Zone pour signature de la direction
+\end{itemize}
+
+\subsubsection{Téléchargement}
+
+\begin{itemize}[leftmargin=*]
+    \item Bouton "Télécharger Bulletin" dans l'interface professeur et admin
+    \item Génération à la demande via DomPDF
+    \item Nom de fichier : \texttt{bulletin\_[nom\_eleve]\_[trimestre].pdf}
+\end{itemize}
+
+\subsubsection{Calcul Moyenne}
+
+\begin{itemize}[leftmargin=*]
+    \item Moyenne pondérée par coefficient
+    \item Formule : $\frac{\sum (note \times coefficient)}{\sum coefficient}$
+    \item Arrondi à deux décimales
+\end{itemize}
+
+\newpage
+
+\subsection{Module 8 : Tableau de Bord \& Statistiques}
+
+\subsubsection{Description}
+
+Tableaux de bord personnalisés avec statistiques et graphiques interactifs.
+
+\subsubsection{Nombre Élèves}
+
+\begin{itemize}[leftmargin=*]
+    \item Comptage total des élèves
+    \item Répartition par classe
+    \item Affichage sous forme de carte statistique
+\end{itemize}
+
+\subsubsection{Nombre Professeurs}
+
+\begin{itemize}[leftmargin=*]
+    \item Comptage total des professeurs
+    \item Répartition par matière
+\end{itemize}
+
+\subsubsection{Taux Absence}
+
+\begin{itemize}[leftmargin=*]
+    \item Pourcentage d'absences sur le mois
+    \item Évolution par rapport au mois précédent
+    \item Badge indicateur (bon, moyen, critique)
+\end{itemize}
+
+\subsubsection{Moyennes Générales}
+
+\begin{itemize}[leftmargin=*]
+    \item Moyenne générale de l'établissement
+    \item Moyenne par classe
+    \item Évolution trimestrielle
+\end{itemize}
+
+\subsubsection{Graphiques (Chart.js)}
+
+\textbf{Graphique 1 : Moyennes par Classe}
+
+\begin{itemize}[leftmargin=*]
+    \item Type : Barre (Bar Chart)
+    \item Axe X : Classes
+    \item Axe Y : Moyenne générale
+    \item Couleurs dégradées
+\end{itemize}
+
+\textbf{Graphique 2 : Absences par Mois}
+
+\begin{itemize}[leftmargin=*]
+    \item Type : Ligne (Line Chart)
+    \item Axe X : Mois
+    \item Axe Y : Nombre d'absences
+    \item Possibilité de filtrer par classe
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 5: SPÉCIFICATIONS FONCTIONNELLES DÉTAILLÉES
+% ============================================
+\section{Spécifications Fonctionnelles Détaillées}
+
+\subsection{Cas d'Utilisation}
+
+\subsubsection{Cas d'utilisation 1 : Connexion}
+
+\textbf{Acteur Principal :} Tous les utilisateurs
+
+\textbf{Pré-conditions :} L'utilisateur possède un compte actif
+
+\textbf{Scénario Principal :}
+\begin{enumerate}[leftmargin=*]
+    \item L'utilisateur accède à la page de login
+    \item L'utilisateur saisit son email et mot de passe
+    \item Le système valide les identifiants
+    \item Le système identifie le rôle de l'utilisateur
+    \item L'utilisateur est redirigé vers son dashboard correspondant
+\end{enumerate}
+
+\textbf{Scénario Alternatif :}
+\begin{itemize}[leftmargin=*]
+    \item Identifiants incorrects → Message d'erreur
+    \item Compte désactivé → Accès refusé
+\end{itemize}
+
+\subsubsection{Cas d'utilisation 2 : Ajouter une Note}
+
+\textbf{Acteur Principal :} Professeur
+
+\textbf{Pré-conditions :}
+\begin{itemize}[leftmargin=*]
+    \item Le professeur est authentifié
+    \item Le professeur est assigné à la classe/matière
+\end{itemize}
+
+\textbf{Scénario Principal :}
+\begin{enumerate}[leftmargin=*]
+    \item Le professeur accède à la page "Ajouter Note"
+    \item Le professeur sélectionne la classe
+    \item Le professeur sélectionne l'élève
+    \item Le professeur sélectionne la matière
+    \item Le professeur saisit la note (0-20)
+    \item Le système valide les données
+    \item La note est enregistrée en base de données
+    \item Une notification est envoyée au parent
+    \item Message de succès affiché
+\end{enumerate}
+
+\textbf{Règles Métier :}
+\begin{itemize}[leftmargin=*]
+    \item La note doit être entre 0 et 20
+    \item Le professeur ne peut ajouter de note que pour ses matières
+    \item La notification est envoyée uniquement si un parent est associé
+\end{itemize}
+
+\subsubsection{Cas d'utilisation 3 : Marquer Absence}
+
+\textbf{Acteur Principal :} Professeur
+
+\textbf{Scénario Principal :}
+\begin{enumerate}[leftmargin=*]
+    \item Le professeur sélectionne une classe
+    \item Le système affiche la liste des élèves
+    \item Le professeur coche les élèves absents
+    \item Le professeur sélectionne la date
+    \item Le système enregistre les absences
+    \item Des notifications sont envoyées aux parents
+\end{enumerate}
+
+\subsubsection{Cas d'utilisation 4 : Consulter Notes (Élève)}
+
+\textbf{Acteur Principal :} Élève
+
+\textbf{Scénario Principal :}
+\begin{enumerate}[leftmargin=*]
+    \item L'élève accède à "Mes Notes"
+    \item Le système récupère toutes les notes de l'élève
+    \item Le système calcule la moyenne par matière
+    \item Le système affiche un tableau avec notes et moyennes
+    \item Des badges de couleur indiquent la performance
+\end{enumerate}
+
+\subsubsection{Cas d'utilisation 5 : Générer Bulletin PDF}
+
+\textbf{Acteurs Principaux :} Admin, Professeur
+
+\textbf{Scénario Principal :}
+\begin{enumerate}[leftmargin=*]
+    \item L'utilisateur sélectionne un élève
+    \item L'utilisateur clique sur "Générer Bulletin"
+    \item Le système récupère toutes les notes de l'élève
+    \item Le système calcule la moyenne générale
+    \item Le système génère un PDF via DomPDF
+    \item Le PDF est téléchargé automatiquement
+\end{enumerate}
+
+\subsection{Règles Métier}
+
+\begin{enumerate}[leftmargin=*]
+    \item Un élève appartient à une seule classe par année scolaire
+    \item Un élève peut avoir un ou plusieurs parents associés
+    \item Un professeur peut enseigner plusieurs matières
+    \item Une matière peut être enseignée par plusieurs professeurs
+    \item Une note est comprise entre 0 et 20
+    \item Une absence peut être justifiée ou non justifiée
+    \item Seul l'admin peut créer/modifier/supprimer des utilisateurs
+    \item Un professeur ne peut gérer que les classes qui lui sont assignées
+    \item Un parent ne peut consulter que les données de ses propres enfants
+    \item Les notifications sont envoyées uniquement si l'email est valide
+\end{enumerate}
+
+\subsection{Contraintes}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Performances} : Les pages doivent se charger en moins de 2 secondes
+    \item \textbf{Sécurité} : Toutes les données sensibles doivent être chiffrées
+    \item \textbf{Disponibilité} : La plateforme doit être disponible 99\% du temps
+    \item \textbf{Compatibilité} : Compatible avec Chrome, Firefox, Safari, Edge
+    \item \textbf{Responsive} : Interface adaptée sur desktop, tablette et mobile
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 6: SPÉCIFICATIONS TECHNIQUES
+% ============================================
+\section{Spécifications Techniques}
+
+\subsection{Stack Technique}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Composant} & \textbf{Technologie} \\
+\hline
+Framework Backend & Laravel 10 (PHP 8.2+) \\
+\hline
+Frontend & Blade Templates + Bootstrap 5 \\
+\hline
+Base de Données & MySQL 8.0 \\
+\hline
+Authentification & Laravel Breeze \\
+\hline
+ORM & Eloquent \\
+\hline
+Mailing & Laravel Mail + SMTP \\
+\hline
+PDF & DomPDF \\
+\hline
+Charts & Chart.js \\
+\hline
+Icons & Bootstrap Icons \\
+\hline
+Package Manager & Composer (PHP), NPM (JS) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Architecture MVC}
+
+\textbf{Models (Modèles)} :
+\begin{itemize}[leftmargin=*]
+    \item User, Role, Classe, Matiere, Professeur, Eleve, Parent
+    \item Note, Absence, Cours, Actualite, Evenement, Notification
+\end{itemize}
+
+\textbf{Views (Vues)} :
+\begin{itemize}[leftmargin=*]
+    \item Layouts : admin.blade.php, professeur.blade.php, eleve.blade.php, parent.blade.php
+    \item Composants réutilisables : <x-card>, <x-table>, <x-badge>, <x-modal>
+    \item Pages : dashboard, CRUD views, forms
+\end{itemize}
+
+\textbf{Controllers (Contrôleurs)} :
+\begin{itemize}[leftmargin=*]
+    \item Admin : DashboardController, UserController, ClasseController, etc.
+    \item Professeur : DashboardController, NoteController, AbsenceController, CoursController
+    \item Eleve : DashboardController, NoteController, AbsenceController, CoursController
+    \item Parent : DashboardController, EleveController
+\end{itemize}
+
+\subsection{Sécurité (RBAC, Validation, Protection Fichiers)}
+
+\subsubsection{RBAC (Role-Based Access Control)}
+
+\begin{itemize}[leftmargin=*]
+    \item Table \texttt{roles} définissant les rôles (Admin, Professeur, Élève, Parent)
+    \item Middleware \texttt{CheckRole} vérifiant le rôle avant chaque route
+    \item Policies Laravel pour autorisations granulaires
+\end{itemize}
+
+\subsubsection{Validation}
+
+\begin{itemize}[leftmargin=*]
+    \item Form Requests pour toutes les entrées utilisateur
+    \item Validation côté serveur (required, email, min, max, unique, etc.)
+    \item Messages d'erreur personnalisés en français
+    \item Protection CSRF sur tous les formulaires
+\end{itemize}
+
+\subsubsection{Protection Fichiers}
+
+\begin{itemize}[leftmargin=*]
+    \item Upload de cours limité aux fichiers PDF
+    \item Taille maximale : 10 Mo
+    \item Stockage dans \texttt{storage/app/cours} (non accessible directement)
+    \item Téléchargement via contrôleur avec vérification des droits
+\end{itemize}
+
+\subsection{Performance}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Eager Loading} : Utilisation de \texttt{with()} pour éviter N+1 queries
+    \item \textbf{Pagination} : 15 résultats par page
+    \item \textbf{Cache} : Configuration pour Redis (optionnel)
+    \item \textbf{Indexation} : Index sur clés étrangères et champs fréquemment recherchés
+    \item \textbf{Optimisation SQL} : Utilisation d'agrégations (count, avg) directement en base
+\end{itemize}
+
+\subsection{Maintenabilité}
+
+\begin{itemize}[leftmargin=*]
+    \item Code PSR-12 compliant
+    \item Commentaires sur les fonctions complexes
+    \item Utilisation de Services pour logique métier complexe
+    \item Nommage cohérent (camelCase pour variables, PascalCase pour classes)
+    \item Logs Laravel pour débogage (\texttt{storage/logs/laravel.log})
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 7: MODÈLE DE DONNÉES
+% ============================================
+\section{Modèle de Données}
+
+\subsection{Liste des Tables}
+
+\begin{enumerate}[leftmargin=*]
+    \item users
+    \item roles
+    \item classes
+    \item matieres
+    \item professeurs
+    \item parents
+    \item eleves
+    \item matiere\_professeur (pivot)
+    \item classe\_matiere (pivot)
+    \item notes
+    \item absences
+    \item cours
+    \item actualites
+    \item evenements
+    \item notifications
+\end{enumerate}
+
+\subsection{Description des Tables}
+
+\subsubsection{Table: users}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+name & VARCHAR(255) & Nom complet \\
+\hline
+email & VARCHAR(255) & Email (unique) \\
+\hline
+password & VARCHAR(255) & Mot de passe haché \\
+\hline
+role\_id & INT & Clé étrangère vers roles \\
+\hline
+phone & VARCHAR(20) & Téléphone \\
+\hline
+address & TEXT & Adresse \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: roles}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+name & VARCHAR(50) & Nom du rôle \\
+\hline
+slug & VARCHAR(50) & Identifiant unique \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: classes}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+nom & VARCHAR(100) & Nom de la classe \\
+\hline
+niveau & VARCHAR(50) & Niveau scolaire \\
+\hline
+annee\_scolaire & VARCHAR(20) & Année (ex: 2025-2026) \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: matieres}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+nom & VARCHAR(100) & Nom de la matière \\
+\hline
+code & VARCHAR(20) & Code unique \\
+\hline
+coefficient & INT & Coefficient \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: professeurs}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+user\_id & INT & Clé étrangère vers users \\
+\hline
+specialite & VARCHAR(100) & Spécialité \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: parents}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+user\_id & INT & Clé étrangère vers users \\
+\hline
+profession & VARCHAR(100) & Profession \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: eleves}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+user\_id & INT & Clé étrangère vers users \\
+\hline
+classe\_id & INT & Clé étrangère vers classes \\
+\hline
+parent\_id & INT & Clé étrangère vers parents \\
+\hline
+date\_naissance & DATE & Date de naissance \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: notes}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+eleve\_id & INT & Clé étrangère vers eleves \\
+\hline
+matiere\_id & INT & Clé étrangère vers matieres \\
+\hline
+professeur\_id & INT & Clé étrangère vers professeurs \\
+\hline
+note & DECIMAL(5,2) & Note (0-20) \\
+\hline
+type & VARCHAR(50) & Devoir/Examen/Contrôle \\
+\hline
+date & DATE & Date de l'évaluation \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: absences}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+eleve\_id & INT & Clé étrangère vers eleves \\
+\hline
+date & DATE & Date de l'absence \\
+\hline
+justifiee & BOOLEAN & Justifiée ou non \\
+\hline
+motif & TEXT & Motif (optionnel) \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: cours}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+titre & VARCHAR(255) & Titre du cours \\
+\hline
+fichier & VARCHAR(255) & Chemin du fichier PDF \\
+\hline
+matiere\_id & INT & Clé étrangère vers matieres \\
+\hline
+professeur\_id & INT & Clé étrangère vers professeurs \\
+\hline
+classe\_id & INT & Clé étrangère vers classes \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: actualites}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+titre & VARCHAR(255) & Titre \\
+\hline
+contenu & TEXT & Contenu \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Table: evenements}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightblue}
+\textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Clé primaire \\
+\hline
+titre & VARCHAR(255) & Titre \\
+\hline
+description & TEXT & Description \\
+\hline
+date\_debut & DATE & Date de début \\
+\hline
+date\_fin & DATE & Date de fin \\
+\hline
+type & VARCHAR(50) & Type d'événement \\
+\hline
+created\_at & TIMESTAMP & Date de création \\
+\hline
+updated\_at & TIMESTAMP & Date de mise à jour \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Relations}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{User} belongsTo \textbf{Role}
+    \item \textbf{Professeur} belongsTo \textbf{User}
+    \item \textbf{Professeur} belongsToMany \textbf{Matiere}
+    \item \textbf{Eleve} belongsTo \textbf{User}, \textbf{Classe}, \textbf{Parent}
+    \item \textbf{Parent} belongsTo \textbf{User}
+    \item \textbf{Parent} hasMany \textbf{Eleve}
+    \item \textbf{Note} belongsTo \textbf{Eleve}, \textbf{Matiere}, \textbf{Professeur}
+    \item \textbf{Absence} belongsTo \textbf{Eleve}
+    \item \textbf{Cours} belongsTo \textbf{Matiere}, \textbf{Professeur}, \textbf{Classe}
+    \item \textbf{Classe} belongsToMany \textbf{Matiere}
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 8: EXIGENCES NON FONCTIONNELLES
+% ============================================
+\section{Exigences Non Fonctionnelles}
+
+\subsection{Sécurité}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Chiffrement des mots de passe} : Bcrypt avec salt
+    \item \textbf{Protection CSRF} : Token sur tous les formulaires
+    \item \textbf{Validation des entrées} : Côté serveur sur toutes les données utilisateur
+    \item \textbf{Contrôle d'accès} : RBAC avec middleware et policies
+    \item \textbf{Sessions sécurisées} : Tokens de session avec expiration
+    \item \textbf{Protection XSS} : Échappement automatique avec Blade
+    \item \textbf{Protection SQL Injection} : Utilisation d'Eloquent ORM
+    \item \textbf{HTTPS obligatoire} : En production
+    \item \textbf{Logs d'accès} : Traçabilité des actions sensibles
+\end{itemize}
+
+\subsection{Performance}
+
+\begin{itemize}[leftmargin=*]
+    \item Temps de chargement des pages : < 2 secondes
+    \item Requêtes SQL optimisées : Eager loading, indexation
+    \item Pagination : 15 résultats par page
+    \item Cache : Configuration Redis recommandée
+    \item Compression des assets : Minification JS/CSS
+\end{itemize}
+
+\subsection{Scalabilité}
+
+\begin{itemize}[leftmargin=*]
+    \item Architecture permettant d'ajouter de nouveaux établissements (multi-tenant)
+    \item Base de données optimisée pour gérer des milliers d'enregistrements
+    \item API REST potentielle pour intégrations futures
+\end{itemize}
+
+\subsection{Maintenabilité}
+
+\begin{itemize}[leftmargin=*]
+    \item Code PSR-12 compliant
+    \item Documentation technique complète
+    \item Logs Laravel pour débogage
+    \item Tests unitaires et fonctionnels recommandés
+    \item Versionning Git avec branches (dev, staging, production)
+\end{itemize}
+
+\subsection{Responsive Design}
+
+\begin{itemize}[leftmargin=*]
+    \item Interface adaptée pour desktop (1920x1080)
+    \item Interface adaptée pour tablette (768x1024)
+    \item Interface adaptée pour mobile (375x667)
+    \item Navigation mobile : sidebar collapsible
+    \item Tables responsive : scroll horizontal
+    \item Formulaires : inputs full-width sur mobile
+\end{itemize}
+
+\subsection{Compatibilité Navigateurs}
+
+\begin{itemize}[leftmargin=*]
+    \item Google Chrome (dernières versions)
+    \item Mozilla Firefox (dernières versions)
+    \item Safari (dernières versions)
+    \item Microsoft Edge (dernières versions)
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 9: UI/UX & DESIGN
+% ============================================
+\section{UI/UX \& Design}
+
+\subsection{Charte Graphique}
+
+\subsubsection{Couleurs}
+
+\begin{tcolorbox}[
+    colback=white,
+    colframe=primaryblue,
+    boxrule=1pt,
+    arc=2mm
+]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Primaire} : \textcolor{primaryblue}{\#2962FF} (Bleu)
+    \item \textbf{Secondaire} : \textcolor{darkblue}{\#1E3A8A} (Bleu Foncé)
+    \item \textbf{Succès} : \textcolor{green}{\#10B981} (Vert)
+    \item \textbf{Danger} : \textcolor{red}{\#EF4444} (Rouge)
+    \item \textbf{Warning} : \textcolor{orange}{\#F59E0B} (Orange)
+    \item \textbf{Background} : \#F8F9FA (Gris Clair)
+    \item \textbf{Texte} : \#374151 (Gris Foncé)
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Typographie}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Police principale} : Inter, sans-serif
+    \item \textbf{Titres} : 24px, 18px, 16px
+    \item \textbf{Corps de texte} : 14px
+    \item \textbf{Boutons} : 14px, font-weight: 500
+\end{itemize}
+
+\subsection{Structure Dashboard}
+
+Chaque dashboard (Admin, Professeur, Élève, Parent) suit la même structure :
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Sidebar gauche} : Navigation principale (dark theme)
+    \item \textbf{Top navbar} : Nom utilisateur, notifications, logout
+    \item \textbf{Breadcrumb} : Navigation contextuelle
+    \item \textbf{Cartes statistiques} : Métriques principales
+    \item \textbf{Graphiques} : Visualisation des données
+    \item \textbf{Tableaux} : Listes d'éléments
+\end{enumerate}
+
+\subsection{Responsive Mobile}
+
+\begin{itemize}[leftmargin=*]
+    \item Sidebar collapsible via bouton hamburger
+    \item Cartes statistiques empilées verticalement
+    \item Tableaux avec scroll horizontal
+    \item Boutons full-width
+    \item Navigation bottom bar (optionnel)
+\end{itemize}
+
+\subsection{Accessibilité}
+
+\begin{itemize}[leftmargin=*]
+    \item Contraste suffisant entre texte et fond
+    \item Labels explicites sur les formulaires
+    \item Messages d'erreur clairs et visibles
+    \item Navigation au clavier fonctionnelle
+    \item Attributs ARIA sur les composants interactifs
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 10: PLANNING & PHASAGE
+% ============================================
+\section{Planning \& Phasage}
+
+\subsection{Phases de Développement}
+
+\subsubsection{Phase 1 : Initialisation (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Installation Laravel 10
+    \item Configuration base de données
+    \item Installation Laravel Breeze
+    \item Création des migrations
+    \item Seeders pour données de test
+\end{itemize}
+
+\subsubsection{Phase 2 : Authentification \& RBAC (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Middleware CheckRole
+    \item Policies pour chaque modèle
+    \item Pages login/register personnalisées
+    \item Reset password fonctionnel
+\end{itemize}
+
+\subsubsection{Phase 3 : Module Admin (2 semaines)}
+
+\begin{itemize}[leftmargin=*]
+    \item CRUD Utilisateurs, Classes, Matières
+    \item CRUD Professeurs, Élèves, Parents
+    \item CRUD Notes, Absences, Cours
+    \item CRUD Actualités, Événements
+    \item Dashboard avec statistiques
+    \item Graphiques Chart.js
+\end{itemize}
+
+\subsubsection{Phase 4 : Module Professeur (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Dashboard professeur
+    \item Ajouter/modifier notes
+    \item Marquer absences
+    \item Upload cours (PDF)
+    \item Générer bulletin PDF
+\end{itemize}
+
+\subsubsection{Phase 5 : Module Élève (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Dashboard élève
+    \item Consulter notes
+    \item Consulter absences
+    \item Télécharger cours
+    \item Voir actualités/événements
+\end{itemize}
+
+\subsubsection{Phase 6 : Module Parent (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Dashboard parent
+    \item Consulter notes enfant
+    \item Consulter absences enfant
+    \item Voir événements
+\end{itemize}
+
+\subsubsection{Phase 7 : Notifications \& PDF (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Configuration SMTP
+    \item Templates emails (Blade)
+    \item Notification nouvelle note
+    \item Notification absence
+    \item Notification actualité
+    \item Génération PDF bulletins (DomPDF)
+\end{itemize}
+
+\subsubsection{Phase 8 : UI/UX Finalisation (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Design responsive complet
+    \item Composants Blade réutilisables
+    \item Validation frontend/backend
+    \item Messages d'erreur personnalisés
+    \item Optimisation interface
+\end{itemize}
+
+\subsubsection{Phase 9 : Tests \& Validation (1 semaine)}
+
+\begin{itemize}[leftmargin=*]
+    \item Tests fonctionnels manuels
+    \item Tests de sécurité (RBAC, CSRF, XSS)
+    \item Tests de performance
+    \item Correction des bugs
+\end{itemize}
+
+\subsection{Délais Estimés}
+
+\textbf{Durée totale estimée : 10 semaines}
+
+\subsection{Livrables}
+
+À la fin du projet :
+
+\begin{itemize}[leftmargin=*]
+    \item Code source complet sur Git
+    \item Base de données MySQL exportée (SQL)
+    \item Documentation technique
+    \item Guide d'installation (README.md)
+    \item Version déployée fonctionnelle
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 11: TESTS & VALIDATION
+% ============================================
+\section{Tests \& Validation}
+
+\subsection{Tests Fonctionnels}
+
+\subsubsection{Tests Authentification}
+
+\begin{itemize}[leftmargin=*]
+    \item Login avec identifiants valides → Redirection dashboard
+    \item Login avec identifiants invalides → Message d'erreur
+    \item Register avec données valides → Compte créé
+    \item Reset password → Email reçu, lien fonctionnel
+\end{itemize}
+
+\subsubsection{Tests CRUD}
+
+Pour chaque module (Users, Classes, Matières, etc.) :
+
+\begin{itemize}[leftmargin=*]
+    \item Créer un élément → Succès
+    \item Lire la liste → Affichage correct
+    \item Modifier un élément → Mise à jour réussie
+    \item Supprimer un élément → Suppression confirmée
+\end{itemize}
+
+\subsubsection{Tests Notifications}
+
+\begin{itemize}[leftmargin=*]
+    \item Ajout note → Email reçu par le parent
+    \item Marquage absence → Email reçu par le parent
+    \item Publication actualité → Email reçu par tous
+\end{itemize}
+
+\subsubsection{Tests PDF}
+
+\begin{itemize}[leftmargin=*]
+    \item Générer bulletin élève → PDF téléchargé
+    \item Vérifier contenu PDF → Notes, moyenne, absences corrects
+\end{itemize}
+
+\subsection{Tests Sécurité}
+
+\subsubsection{Tests RBAC}
+
+\begin{itemize}[leftmargin=*]
+    \item Élève tente d'accéder à l'admin → Accès refusé (403)
+    \item Parent tente de voir notes d'un autre enfant → Accès refusé
+    \item Professeur tente de modifier note d'une autre classe → Accès refusé
+\end{itemize}
+
+\subsubsection{Tests CSRF}
+
+\begin{itemize}[leftmargin=*]
+    \item Soumettre formulaire sans token → Erreur 419
+    \item Soumettre formulaire avec token valide → Succès
+\end{itemize}
+
+\subsubsection{Tests Validation}
+
+\begin{itemize}[leftmargin=*]
+    \item Email invalide → Message d'erreur
+    \item Note hors plage (< 0 ou > 20) → Message d'erreur
+    \item Champ obligatoire vide → Message d'erreur
+\end{itemize}
+
+\subsection{Tests Performance}
+
+\begin{itemize}[leftmargin=*]
+    \item Temps de chargement page dashboard < 2 secondes
+    \item Temps de génération PDF < 3 secondes
+    \item Requêtes SQL optimisées (N+1 évité)
+\end{itemize}
+
+\subsection{Recette Client}
+
+\begin{enumerate}[leftmargin=*]
+    \item Présentation de la plateforme au client
+    \item Démonstration des fonctionnalités clés
+    \item Tests utilisateur guidés
+    \item Collecte des feedbacks
+    \item Corrections et ajustements
+    \item Validation finale
+\end{enumerate}
+
+\newpage
+
+% ============================================
+% SECTION 12: LIVRABLES
+% ============================================
+\section{Livrables}
+
+\subsection{Code Source}
+
+\begin{itemize}[leftmargin=*]
+    \item Dépôt Git complet avec historique
+    \item Branches : \texttt{main}, \texttt{dev}
+    \item Code commenté et structuré
+    \item Fichiers .env.example fourni
+\end{itemize}
+
+\subsection{Base de Données}
+
+\begin{itemize}[leftmargin=*]
+    \item Script SQL de création (\texttt{database\_lpim.sql})
+    \item Migrations Laravel
+    \item Seeders avec données de test
+    \item Schéma relationnel (diagramme ERD)
+\end{itemize}
+
+\subsection{Documentation Technique}
+
+\begin{itemize}[leftmargin=*]
+    \item \texttt{README.md} : Installation et configuration
+    \item Architecture MVC détaillée
+    \item Description des modèles et relations
+    \item Liste des routes avec protections
+    \item Guide de contribution
+\end{itemize}
+
+\subsection{Documentation Utilisateur}
+
+\begin{itemize}[leftmargin=*]
+    \item Guide Admin : Comment gérer la plateforme
+    \item Guide Professeur : Comment ajouter notes, absences, cours
+    \item Guide Élève : Comment consulter ses données
+    \item Guide Parent : Comment suivre son enfant
+\end{itemize}
+
+\subsection{Guide d'Installation}
+
+Fichier \texttt{README.md} contenant :
+
+\begin{enumerate}[leftmargin=*]
+    \item Prérequis (PHP, MySQL, Composer, NPM)
+    \item Clonage du projet
+    \item Configuration .env
+    \item Installation dépendances (\texttt{composer install}, \texttt{npm install})
+    \item Migrations et seeders
+    \item Lancement du serveur (\texttt{php artisan serve})
+    \item Comptes de démonstration
+\end{enumerate}
+
+\subsection{Version Prête à Déployer}
+
+\begin{itemize}[leftmargin=*]
+    \item Code optimisé (assets minifiés)
+    \item Configuration production (.env)
+    \item Scripts de déploiement
+    \item Instructions serveur (Nginx/Apache)
+    \item Checklist sécurité
+\end{itemize}
+
+\newpage
+
+% ============================================
+% SECTION 13: MAINTENANCE & ÉVOLUTION
+% ============================================
+\section{Maintenance \& Évolution}
+
+\subsection{Support}
+
+\subsubsection{Support Technique}
+
+\begin{itemize}[leftmargin=*]
+    \item Assistance par email
+    \item Résolution des bugs critiques sous 24h
+    \item Bugs mineurs sous 72h
+    \item Hotline téléphonique (optionnel)
+\end{itemize}
+
+\subsubsection{Maintenance Corrective}
+
+\begin{itemize}[leftmargin=*]
+    \item Correction des bugs signalés
+    \item Mise à jour des dépendances (Laravel, Composer)
+    \item Patches de sécurité
+\end{itemize}
+
+\subsection{Mises à Jour}
+
+\begin{itemize}[leftmargin=*]
+    \item Mises à jour régulières de Laravel
+    \item Mise à jour des packages PHP et JS
+    \item Amélioration des performances
+    \item Optimisation des requêtes SQL
+\end{itemize}
+
+\subsection{Évolutions Futures}
+
+\subsubsection{Fonctionnalités Envisagées}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Application Mobile} : Version iOS et Android
+    \item \textbf{Messagerie Interne} : Chat entre enseignants et parents
+    \item \textbf{Emploi du Temps} : Gestion des horaires
+    \item \textbf{Gestion Financière} : Paiements en ligne
+    \item \textbf{API REST} : Intégration avec systèmes tiers
+    \item \textbf{Notifications Push} : Alertes en temps réel
+    \item \textbf{Visioconférence} : Cours en ligne intégrés
+    \item \textbf{Multi-langue} : Support français, anglais, arabe
+    \item \textbf{Reporting Avancé} : Exports Excel, graphiques avancés
+    \item \textbf{Gestion des Examens} : Planning et résultats
+\end{enumerate}
+
+\subsection{Garantie}
+
+\begin{itemize}[leftmargin=*]
+    \item Garantie 6 mois : Corrections bugs sans surcoût
+    \item Support technique inclus pendant 1 an
+    \item Maintenance évolutive sur devis
+\end{itemize}
+
+\newpage
+
+% ============================================
+% CONCLUSION
+% ============================================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le projet LPIM représente une solution moderne et complète de gestion scolaire, répondant aux besoins actuels des établissements d'enseignement privés. En digitalisant l'ensemble des processus administratifs et pédagogiques, la plateforme permet un gain de temps significatif, une meilleure communication entre les acteurs, et une transparence accrue dans le suivi académique des élèves.
+
+L'architecture technique basée sur Laravel, MySQL et Bootstrap garantit une solution robuste, sécurisée et évolutive. Le système de rôles (RBAC) assure un contrôle d'accès granulaire, protégeant les données sensibles tout en offrant une expérience utilisateur fluide et personnalisée.
+
+Les fonctionnalités de notifications automatiques, de génération de bulletins PDF et de tableaux de bord avec statistiques apportent une réelle valeur ajoutée aux utilisateurs finaux. Le design moderne et responsive assure une accessibilité optimale depuis tous les appareils.
+
+Ce cahier des charges constitue la base contractuelle pour le développement de la plateforme LPIM. Il définit de manière exhaustive les besoins fonctionnels, les spécifications techniques, les exigences de sécurité et de performance, ainsi que les livrables attendus.
+
+Avec une durée de développement estimée à 10 semaines, le projet LPIM est prêt à être déployé et à transformer la gestion scolaire du Lycée Privé International de Monastir.
+
+\vspace{2cm}
+
+\begin{center}
+\textbf{Document préparé par :}
+
+\vspace{0.5cm}
+
+\textbf{Iyed Houli}
+
+Ingénieur en Systèmes d'Information et Sécurité Réseau
+
+\vspace{0.5cm}
+
+\textit{Février 2026}
+\end{center}
+
+\vspace{2cm}
+
+\begin{tcolorbox}[
+    colback=lightblue,
+    colframe=primaryblue,
+    boxrule=1pt,
+    arc=3mm
+]
+\centering
+\textbf{Lycée Privé International de Monastir}
+
+\textit{Excellence Académique \& Innovation Technologique}
+\end{tcolorbox}
+
+\end{document}
