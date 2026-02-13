@@ -132,8 +132,8 @@
     <div class="register-container">
         <div class="register-card">
             <div class="register-header">
-                <h1><i class="bi bi-mortarboard-fill"></i> LPIM</h1>
-                <p>Créer votre compte</p>
+                <img src="{{ asset('build/assets/img/logo.png') }}" alt="LPIM Logo" style="max-width: 280px; height: auto; margin-bottom: 10px;">
+                <p style="margin-top: 15px;">Créer votre compte</p>
             </div>
             <div class="register-body">
                 @if ($errors->any())

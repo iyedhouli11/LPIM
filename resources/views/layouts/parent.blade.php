@@ -430,8 +430,8 @@
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <h4>LPIM</h4>
-            <small>Espace Parent</small>
+            <img src="{{ asset('build/assets/img/logo.png') }}" alt="LPIM" style="max-width: 200px; height: auto;">
+            <small style="margin-top: 10px; display: block; color: rgba(255,255,255,0.8);">Espace Parent</small>
         </div>
         
         <ul class="sidebar-menu">

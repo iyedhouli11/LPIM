@@ -135,8 +135,8 @@
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
-                <h1><i class="bi bi-mortarboard-fill"></i> LPIM</h1>
-                <p>Lycée Privé International Monastir</p>
+                <img src="{{ asset('build/assets/img/logo.png') }}" alt="LPIM Logo" style="max-width: 280px; height: auto; margin-bottom: 10px;">
+                <p style="margin-top: 15px;">Plateforme de Gestion Scolaire</p>
             </div>
             <div class="login-body">
                 @if (session('status'))

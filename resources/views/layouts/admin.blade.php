@@ -562,8 +562,7 @@
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <a href="{{ route('admin.dashboard') }}" class="sidebar-logo">
-                <i class="bi bi-mortarboard-fill"></i>
-                <span class="logo-text">LPIM Admin</span>
+                <img src="{{ asset('build/assets/img/logo.png') }}" alt="LPIM" style="height: 45px; width: auto;">
             </a>
             <button class="sidebar-toggle" id="sidebarToggle">
                 <i class="bi bi-list"></i>

@@ -544,8 +544,8 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <h3>LPIM</h3>
-            <p>Espace Professeur</p>
+            <img src="{{ asset('build/assets/img/logo.png') }}" alt="LPIM" style="max-width: 200px; height: auto;">
+            <p style="margin-top: 10px;">Espace Professeur</p>
         </div>
 
         <ul class="sidebar-menu">
